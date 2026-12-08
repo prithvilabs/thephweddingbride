@@ -25,28 +25,61 @@
   transform: translate(-50%, -50%);
 }
 
-/* "Tap the logo to open": small dark pill under the medallion, same style as the Scroll Down cue */
+/* "Tap the logo to open": same frosted pill as the Scroll Down cue, centred under the
+   medallion. The pill stays still; only the small arrow moves, pointing up at the logo. */
 .co-tap-hint {
   position: absolute;
   top: calc(100% + 22px);
   left: 50%;
-  margin: 0 0 0 -95px;
-  width: 190px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: max-content;
+  translate: -50% 0; /* centring via `translate`, since framer-motion owns `transform` (the fade-up) */
   box-sizing: border-box;
-  padding: 7px 14px;
-  text-align: center;
+  padding: 9px 20px 9px 16px;
   white-space: nowrap;
-  font-family: var(--font-sans, sans-serif);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold-shimmer, #f3d79b);
-  background: rgba(23, 7, 11, 0.72);
-  border: 1px solid var(--gold-border, rgba(223, 179, 90, 0.45));
+  color: var(--gold-shimmer, #fff6dd);
+  background: rgba(30, 10, 14, 0.7); /* a touch darker than the Scroll Down pill: the silk behind is pale */
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+  border: 1px solid rgba(223, 179, 90, 0.55);
   border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(20, 6, 10, 0.28), inset 0 1px 0 rgba(255, 246, 221, 0.12);
   pointer-events: none;
+}
+
+.co-tap-hint__label {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 1;
+  text-transform: uppercase;
+  padding-top: 1px; /* optical centring of the capitals against the arrow */
+}
+
+.co-tap-hint__arrow {
+  display: block;
+  flex-shrink: 0;
+  color: var(--gold-foil, #dfb35a);
+  animation: co-tap-hint-arrow 1.8s ease-in-out infinite;
+}
+
+@keyframes co-tap-hint-arrow {
+  0%, 100% { transform: translateY(2px); opacity: 0.7; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .co-tap-hint { padding: 8px 17px 8px 14px; gap: 8px; }
+  .co-tap-hint__label { font-size: 0.62rem; letter-spacing: 0.22em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-tap-hint__arrow { animation: none; }
 }
 
 .co-medallion {

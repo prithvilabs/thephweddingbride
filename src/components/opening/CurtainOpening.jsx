@@ -281,7 +281,10 @@ export default function CurtainOpening({ onDone, onOpen }) {
           animate={begun && !touched ? { opacity: 1, y: 0 } : { opacity: 0, y: touched ? 0 : 6 }}
           transition={touched ? { duration: 0.25 } : { delay: 1.4, duration: 0.9, ease: EASE_FILM }}
         >
-          Tap the logo to open
+          <svg className="co-tap-hint__arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M6 16.5l6-6 6 6M6 11.5l6-6 6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="co-tap-hint__label">Tap the logo to open</span>
         </motion.p>
 
         {/* The seal breaks: each half of the medallion travels away with its curtain */}
