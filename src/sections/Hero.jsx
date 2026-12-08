@@ -47,8 +47,8 @@ function ScrollCue({ ready }) {
       style={{ pointerEvents: show ? 'auto' : 'none' }}
     >
       <span className="hero-scroll-cue-label">Scroll Down</span>
-      <svg className="hero-scroll-cue-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-        <path d="M12 5v13M6 12.5l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <svg className="hero-scroll-cue-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <path d="M6 7.5l6 6 6-6M6 12.5l6 6 6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </motion.button>,
     document.body
