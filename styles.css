@@ -541,6 +541,58 @@ body {
   box-sizing: border-box;
 }
 
+/* "Scroll Down" cue pinned to the bottom of the screen at the top of the page:
+   a small dark pill (same style as the music hint) so it reads over any photo */
+.hero-scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  margin-left: -62px;
+  width: 124px;
+  z-index: 840; /* below the music button (850) and navigation */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  box-sizing: border-box;
+  background: rgba(23, 7, 11, 0.72);
+  border: 1px solid var(--gold-border);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--gold-shimmer);
+  font-family: var(--font-sans);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  animation: hero-scroll-float 2.4s ease-in-out infinite;
+}
+
+.hero-scroll-cue-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-scroll-cue-arrow {
+  display: block;
+  flex-shrink: 0;
+}
+
+.hero-scroll-cue:hover,
+.hero-scroll-cue:focus-visible {
+  color: var(--gold-shimmer);
+}
+
+@keyframes hero-scroll-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue { animation: none; }
+}
+
 .home-floating-composition {
   position: relative;
   z-index: 10;
