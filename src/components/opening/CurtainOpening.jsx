@@ -273,6 +273,17 @@ export default function CurtainOpening({ onDone, onOpen }) {
           </span>
         </motion.button>
 
+        {/* Instruction under the medallion: appears after it, leaves on touch */}
+        <motion.p
+          className="co-tap-hint"
+          aria-hidden="true"
+          initial={{ opacity: 0, y: 6 }}
+          animate={begun && !touched ? { opacity: 1, y: 0 } : { opacity: 0, y: touched ? 0 : 6 }}
+          transition={touched ? { duration: 0.25 } : { delay: 1.4, duration: 0.9, ease: EASE_FILM }}
+        >
+          Tap the logo to open
+        </motion.p>
+
         {/* The seal breaks: each half of the medallion travels away with its curtain */}
         {touched &&
           ['left', 'right'].map((half) => {
